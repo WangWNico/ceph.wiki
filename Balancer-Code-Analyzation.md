@@ -1,1 +1,26 @@
-Insert our documentation here
+**MappingState class:**
+
+* 1. It seems to represent a state or snapshot of the Ceph cluster mapping, including information about the OSD map, pool statistics, and other relevant data.
+* The constructor __init__ initializes various attributes of the MappingState object, such as osdmap, raw_pg_stats, raw_pool_stats, and others.
+* It calculates the pg_stat attribute based on the provided raw_pg_stats.
+* It determines common pool IDs between OSD and PG statistics.
+* OSD Statistics: OSDs (Object Storage Daemons) are responsible for managing storage devices in a Ceph cluster. OSD statistics typically include information about the status, health, and performance of individual OSDs in the cluster. These statistics may also include details about the pools that each OSD is responsible for.
+* PG Statistics: PGs (Placement Groups) are a concept in Ceph used for data placement and distribution across OSDs. PG statistics would include information about the status, distribution, and health of these PGs in the cluster.
+* It creates dictionaries for pg_up and pg_up_by_poolid.
+* The calc_misplaced_from method calculates the percentage of misplaced placement groups (PGs) between two MappingState objects.
+
+Mode enum:
+
+It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
+
+Plan class:
+
+This class appears to represent a plan for managing the Ceph cluster.
+The constructor __init__ initializes various attributes, including the plan's name, mode, OSD map, pools, and other related data.
+It defines methods like dump and show, which can be used to obtain a JSON representation of the plan and a textual description of the plan, respectively.
+It seems that this code is a part of a larger Ceph cluster management system, and these classes provide abstractions for managing and planning changes to the cluster's configuration. Depending on how these classes are used in the broader codebase, they likely play a role in orchestrating and executing changes to the Ceph cluster's OSD (Object Storage Daemon) placement or other configurations.
+
+
+
+
+
