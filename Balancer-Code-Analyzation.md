@@ -28,5 +28,9 @@
 > ms: An instance of the MappingState class, which is a preloaded mapping state.
 > pools: A list of strings representing pool names.
 
+**Eval class:**
 
+> * The Eval Class evaluates the data distribution and statistics in the MappingState.
+> * The constructor __init__ takes in a MappingState instance and initializes dictionaries to map values.
+> * The show method takes in a bool that, depending on if its true or false, prints out a detailed or brief summary of the MappingState instance.
 
