@@ -33,5 +33,5 @@
 > * The Eval Class evaluates the data distribution and statistics in the MappingState.
 > * The constructor __init__ takes in a MappingState instance and initializes dictionaries to map values.
 > * The show method takes in a bool that, depending on if its true or false, prints out a detailed or brief summary of the MappingState instance.
-> * The calc_stats method calculates statistics based on count, target, and total dictionaries containing values, storing the score statistics in a result dictionary.
+> * The calc_stats method calculates statistics based on count, target, and total dictionaries containing values, storing the statistics in a result dictionary.
 
