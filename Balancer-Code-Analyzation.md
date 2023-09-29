@@ -9,16 +9,16 @@
 > * It creates dictionaries for pg_up and pg_up_by_poolid.
 > * The calc_misplaced_from method calculates the percentage of misplaced placement groups (PGs) between two MappingState objects.
 
-Mode enum:
+**Mode enum:**
 
-It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
+> *It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
 
-Plan class:
+**Plan class:**
 
-This class appears to represent a plan for managing the Ceph cluster.
-The constructor __init__ initializes various attributes, including the plan's name, mode, OSD map, pools, and other related data.
-It defines methods like dump and show, which can be used to obtain a JSON representation of the plan and a textual description of the plan, respectively.
-It seems that this code is a part of a larger Ceph cluster management system, and these classes provide abstractions for managing and planning changes to the cluster's configuration. Depending on how these classes are used in the broader codebase, they likely play a role in orchestrating and executing changes to the Ceph cluster's OSD (Object Storage Daemon) placement or other configurations.
+> * This class appears to represent a plan for managing the Ceph cluster.
+> * The constructor __init__ initializes various attributes, including the plan's name, mode, OSD map, pools, and other related data.
+> * It defines methods like dump and show, which can be used to obtain a JSON representation of the plan and a textual description of the plan, respectively.
+> * It seems that this code is a part of a larger Ceph cluster management system, and these classes provide abstractions for managing and planning changes to the cluster's configuration. Depending on how these classes are used in the broader codebase, they likely play a role in orchestrating and executing changes to the Ceph cluster's OSD (Object Storage Daemon) placement or other configurations.
 
 
 
