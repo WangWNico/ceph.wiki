@@ -11,7 +11,7 @@
 
 **Mode enum:**
 
-> *It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
+> * It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
 
 **Plan class:**
 
