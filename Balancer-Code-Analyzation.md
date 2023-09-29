@@ -1,13 +1,13 @@
 **MappingState class:**
 
-* It seems to represent a state or snapshot of the Ceph cluster mapping, including information about the OSD map, pool statistics, and other relevant data.
-* The constructor __init__ initializes various attributes of the MappingState object, such as osdmap, raw_pg_stats, raw_pool_stats, and others.
-* It calculates the pg_stat attribute based on the provided raw_pg_stats.
-* It determines common pool IDs between OSD and PG statistics.
-* OSD Statistics: OSDs (Object Storage Daemons) are responsible for managing storage devices in a Ceph cluster. OSD statistics typically include information about the status, health, and performance of individual OSDs in the cluster. These statistics may also include details about the pools that each OSD is responsible for.
-* PG Statistics: PGs (Placement Groups) are a concept in Ceph used for data placement and distribution across OSDs. PG statistics would include information about the status, distribution, and health of these PGs in the cluster.
-* It creates dictionaries for pg_up and pg_up_by_poolid.
-* The calc_misplaced_from method calculates the percentage of misplaced placement groups (PGs) between two MappingState objects.
+> * It seems to represent a state or snapshot of the Ceph cluster mapping, including information about the OSD map, pool statistics, and other relevant data.
+> * The constructor __init__ initializes various attributes of the MappingState object, such as osdmap, raw_pg_stats, raw_pool_stats, and others.
+> * It calculates the pg_stat attribute based on the provided raw_pg_stats.
+> * It determines common pool IDs between OSD and PG statistics.
+> * OSD Statistics: OSDs (Object Storage Daemons) are responsible for managing storage devices in a Ceph cluster. OSD statistics typically include information about the status, health, and performance of individual OSDs in the cluster. These statistics may also include details about the pools that each OSD is responsible for.
+> * PG Statistics: PGs (Placement Groups) are a concept in Ceph used for data placement and distribution across OSDs. PG statistics would include information about the status, distribution, and health of these PGs in the cluster.
+> * It creates dictionaries for pg_up and pg_up_by_poolid.
+> * The calc_misplaced_from method calculates the percentage of misplaced placement groups (PGs) between two MappingState objects.
 
 Mode enum:
 
