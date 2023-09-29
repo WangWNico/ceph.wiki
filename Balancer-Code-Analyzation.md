@@ -20,7 +20,14 @@
 > * It defines methods like dump and show, which can be used to obtain a JSON representation of the plan and a textual description of the plan, respectively.
 > * It seems that this code is a part of a larger Ceph cluster management system, and these classes provide abstractions for managing and planning changes to the cluster's configuration. Depending on how these classes are used in the broader codebase, they likely play a role in orchestrating and executing changes to the Ceph cluster's OSD (Object Storage Daemon) placement or other configurations.
 
+**MSPlan class:**
 
+> * The MsPlan class extends the functionality of the base Plan class by adding specific methods and attributes related to a MappingState member.
+> * The __init__ method serves as the constructor for the MsPlan class. It takes the following parameters:
+> > name: A string representing the name of the plan.
+> > mode: A string representing the mode of the plan.
+> > ms: An instance of the MappingState class, which is a preloaded mapping state.
+> > pools: A list of strings representing pool names.
 
 
 
