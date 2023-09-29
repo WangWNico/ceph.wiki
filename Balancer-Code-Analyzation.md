@@ -1,6 +1,6 @@
 **MappingState class:**
 
-* 1. It seems to represent a state or snapshot of the Ceph cluster mapping, including information about the OSD map, pool statistics, and other relevant data.
+* It seems to represent a state or snapshot of the Ceph cluster mapping, including information about the OSD map, pool statistics, and other relevant data.
 * The constructor __init__ initializes various attributes of the MappingState object, such as osdmap, raw_pg_stats, raw_pool_stats, and others.
 * It calculates the pg_stat attribute based on the provided raw_pg_stats.
 * It determines common pool IDs between OSD and PG statistics.
