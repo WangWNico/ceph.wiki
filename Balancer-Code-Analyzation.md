@@ -27,6 +27,19 @@
 > mode: A string representing the mode of the plan.
 > ms: An instance of the MappingState class, which is a preloaded mapping state.
 > pools: A list of strings representing pool names.
+> The  constructor of the parent class creates a Plan instance (the superclass) using super() and passes arguments name, mode, ms.osdmap, and pools to the parent class's constructor. ms.osdmap seems to be a member or attribute of the MappingState object, representing some mapping of objects in a cluster.
+> It stores the initial state of the plan by setting self.initial to the ms parameter.
+
+> * final_state Method:
+> This method generates a final state.
+> It updates properties of an object called self.inc.
+> It returns a new instance of a MappingState object.show Method:
+
+>* show Method:
+> This method generates a textual representation (a string) of the plan.
+> It initializes an empty list ls.
+> It appends comments and commands to the ls list based on various properties and data stored within the class.
+> Finally, it joins the elements of the ls list into a single string using line breaks as separators and returns this string.
 
 **Eval class:**
 
