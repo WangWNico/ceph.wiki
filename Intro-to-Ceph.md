@@ -33,21 +33,21 @@ Data Placement:
  -> scales really well to big files
 
 RADOS Data Objects:
-*Name 
-*Attributes
-*Byte data
-*Key/value data ("omap")
+* Name 
+* Attributes
+* Byte data
+* Key/value data ("omap")
  -> maps some member of keys to some member of values 
  -> similar to noSQL 
-*Objects live in "pools"
+* Objects live in "pools"
  -> high level large grouping of objects for different information sets
 
-*take in a file:
+* take in a file:
  -> create into objects
  -> pile up bazillion of objects into pools
  -> placement groups : has(obj_name) %pg_num into pgid (labels of placement groups)
  -> OSDs are chunks of data brought out from placement groups 
 
 Placement Groups:
-*each individual placement group can be assigned to different-sized devices 
-*recovery time of failed disks is quicker since there are replicas placed on surviving devices
+* each individual placement group can be assigned to different-sized devices 
+* recovery time of failed disks is quicker since there are replicas placed on surviving devices
