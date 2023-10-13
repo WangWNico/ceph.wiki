@@ -60,3 +60,80 @@ CRUSH Algorithm:
 * Contains 
 * Efficient distribution rebalancing proportional to any changes made (e.g if 1 node fails out of 100, roughly 1% of data moves and then repeats CRUSH)
 * Supports varying device sizes (e.g. HDDs and SSDs of different sizes receive appropriate amount of data so as to not overfill)
+
+Replication and Erasure Coding
+* Replication
+* * Identical copies of each placement group
+* * Fast recovery – reads surviving copies
+* * Can vary replication factor at any time
+* Erasure coding
+* * Each placement group “shard” has different slice of data
+* * Keeps addition m shards with per-object parity/redundancy
+* * A lot more storage saving
+* * 1.5x overhead vs 3x overhead
+* * Not so good for data recovery
+* * Good for large objects that rarely change
+
+Specialized Pools
+* Pools usually share devices 
+* * maps  between logical pools and physical storage devices
+* Elastic, scalable provisioning
+* * Deploy hardware to keep up with demand
+* Uniform management of devices
+
+RADOS Virtualizes Software
+* Virtual pool storage abstractions of variable size
+* CRUSH does the algorithm magic
+* Clusters do all the storing of data
+
+RGW: RADOS Gateway
+* S3 and Swift-compatible object storage
+* * API based on REST
+* * High-level object storage
+* * Similar to Amazon’s history of storage
+* Users, buckets, objects
+* * ACL-based permissions enforced by RGW
+* RGW objects are not the same thing as RADOS objects
+* * S3 objects can be very big: GB to TB
+* * Stripes data across RADOS objects
+* * * Stores data in RADOS
+* * * * Updates bucket index pool converts the data then pools the m to data pool rados objects
+* * * * RADOS pool and RGW daemons are grouped together to a logical zone
+* * * * Can have multiple zones deployed and federated together
+* * * * * Associated by replicating user and bucket info (s3 info) 
+* * * * * Have different data
+* * * * * Similar to Amazon’s global S3
+* * * * Geo-Replication
+* * * * * Can be one-directional or bi-directional to read and write bucket and data pools
+* * * * * Can be implemented in different locations, even different continents
+* * Very strong S3 API compatibility 
+* * Has functional test suite
+* * STS : Security Token Service
+* * Encryption (various flavors of API)
+* * Compression 
+* * CORS and static website hosting
+* * Metadata search with ElasticSearch
+* * Pub/sub-event stream
+* * Multiple storage classes
+* * Lifecycle Managment 
+* * * Time based 
+* * Archive Zone
+* * * Keeps archive of all history even when deleted
+
+RBD: RADOS Block Device
+* Takes a virtual disk
+* Client implemented in KVM and Linux
+* * Would take up storage on Linux 
+* Snapshots and Clones
+* * Snapshots
+* * * Read only
+* * * Logically linked to the original image
+* * Clones
+* * * New first-class image
+* * * Can be snapshottes, resized, renamed
+* * Efficient
+* * O(1) creation time
+* * Leverage copy-on-write support in RADOS
+* * Consume space when data is changed 
+
+
