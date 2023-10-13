@@ -9,6 +9,23 @@
 * Then CAT the file where your public key is saved. `cat /home/USER/ .ssh/id_rsa.pub`
 * Provide both the command output and SSH public key to your project mentor.
 ## Known Bugs/Problems
+### System has not been booted with system as init system (PID 1) when running `sudo systemctl status openvpn-client@sepia` (WSL-specific)
+
+![image](https://github.com/WangWNico/ceph/assets/67594584/12078600-11fa-4d3b-bb30-a7d5c273b253)
+
+Solution
+You're going to need to enable systemd on your WSL application.
+1. Whichever you used to install WSL, open Command Prompt or Windows Powershell and check your WSL version with `wsl -l -v`. If it is version 1, you will need to set the version to 2 using `wsl --set-version <distro name> 2` with whatever distro you are using (e.g. Ubuntu). This will take long.
+2. Make sure WSL is up-to-date with `wsl --update`. 
+3. Open Ubuntu or whatever distro you are using and `sudo -e /etc/wsl.conf`. Add the following text to the file:
+
+  `[boot]`
+
+  `systemd=true`
+
+4. Exit the distro and reboot WSL using `wsl --shutdown` in Powershell or Command Prompt. Then run `sudo systemctl status` to check if it is enabled.
+
+
 ### Error opening configuration file: sepia.conf
 
 ![image](https://github.com/WangWNico/ceph/assets/67594584/09d3c004-4787-4b38-b358-3668973373c0)
