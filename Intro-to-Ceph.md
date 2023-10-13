@@ -51,3 +51,12 @@ RADOS Data Objects:
 Placement Groups:
 * each individual placement group can be assigned to different-sized devices 
 * recovery time of failed disks is quicker since there are replicas placed on surviving devices
+
+CRUSH Algorithm: 
+* Pseudo-random placement algorithm to align the hierarchy of storage devices in a Ceph cluster to physical infrastructure
+* e.g. Root->Data Center->Row->Rack->Host->OSD
+* Inputs: Topology/Hierarchy of System, Pool Parameters (e.g. replication factor (how many backups), placement policy), Placement Group ID
+* Output: Order list of OSDs
+* Contains 
+* Efficient distribution rebalancing proportional to any changes made (e.g if 1 node fails out of 100, roughly 1% of data moves and then repeats CRUSH)
+* Supports varying device sizes (e.g. HDDs and SSDs of different sizes receive appropriate amount of data so as to not overfill)
