@@ -19,9 +19,9 @@ You're going to need to enable systemd on your WSL application.
 2. Make sure WSL is up-to-date with `wsl --update`. 
 3. Open Ubuntu or whatever distro you are using and `sudo -e /etc/wsl.conf`. Add the following text to the file:
 
-  `[boot]`
+   `[boot]`
 
-  `systemd=true`
+   `systemd=true`
 
 4. Exit the distro and reboot WSL using `wsl --shutdown` in Powershell or Command Prompt. Then run `sudo systemctl status` to check if it is enabled.
 
