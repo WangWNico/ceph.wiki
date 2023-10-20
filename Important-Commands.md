@@ -15,6 +15,26 @@ show osd maps
 turn balancer off/on
 
 `./bin/ceph balancer off`
-
+<br>
 `./bin/ceph balancer on`
+
+show numbers assigned to pool
+
+`./bin/ceph osd lspools`
+
+shows the movement of pgs
+
+`pg dump pgs_brief`
+<br>
+`pg dump pgs_brief | grep “2/.”`
+
+
+moves the objects around
+
+`./bin/ceph osd pg-upmap-items`
+
+restarting mgr to retest code
+
+`./bin/init-ceph restart mgr.x`
+
 
