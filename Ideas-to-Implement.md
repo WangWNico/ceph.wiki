@@ -9,3 +9,5 @@ Time Statistics: Timing information that indicates how long the balancer has bee
 
 
 Log or Progress Messages: Detailed log entries or progress updates related to the balancer's actions. This can help administrators track the balancer's activities and diagnose any issues.
+
+Detail: Create detail command with the specifics of the ideas above.
