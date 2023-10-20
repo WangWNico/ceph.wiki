@@ -10,3 +10,16 @@ You will need a VM to run a Linux. There are different VMs that support ARM-base
 * Then restart the VM in UTM using the left arrow in the top left corner.
 <img width="280" alt="image" src="https://github.com/WangWNico/ceph/assets/79276898/222ccaa8-ce33-41d0-bd9b-1d42abd52e4a">
 
+
+# Checking out the Source
+
+Clone the ceph/ceph repository from github by running the following command on a system that has git installed:
+
+git clone git@github.com:ceph/ceph
+Alternatively, if you are not a github user, you should run the following command on a system that has git installed:
+
+git clone https://github.com/ceph/ceph.git
+When the ceph/ceph repository has been cloned to your system, run the following commands to move into the cloned ceph/ceph repository and to check out the git submodules associated with it:
+
+`cd ceph
+git submodule update --init --recursive`
