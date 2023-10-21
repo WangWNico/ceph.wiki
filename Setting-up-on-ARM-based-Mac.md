@@ -53,9 +53,15 @@ In the Linux terminal follow the following commands
     `sudo tar zxvf sepia-vpn-client.tar.gz`
 
 * At this point you should get in contact with a ceph admin requesting they add your generated SSH key along with your Sepia login email
+
 ** To find your SSH key enter this command in Ubuntu: `ssh-keygen -t rsa -C "name@email.com"`
+
 ** Press Enter three times to save the key in a default location specified or you can specify your own file location.
+
 ** There is no need for a passphrase unless you want one to secure it. 
+
 *** FORGETTING THIS PASSPHRASE MAY RESULT IN INABILITY TO SUCCESSFULLY CONNECT TO THE SSH AGENT 
+
 ** Then CAT the file where your public key is saved. cat /home/USER/ .ssh/id_rsa.pub
+
 
