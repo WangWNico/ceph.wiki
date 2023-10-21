@@ -8,7 +8,7 @@ Thus, I switched over to UTM (with a $10 one-time purchase) which can be downloa
 <img width="689" alt="image" src="https://github.com/WangWNico/ceph/assets/79276898/a6e6f771-1442-4f9b-87f9-e9de377fbbe6">
 
 * You will also need to download an Ubuntu iso image here:
-** https://ubuntu.com/download/desktop
+* * https://ubuntu.com/download/desktop
 
 * When you run UTM, you can virtualize and select the downloaded Ubuntu iso image, and select the desired memory and storage to create the Ubuntu VM. 
 * Then run Ubuntu and setup, if the Ubuntu terminal appears after the initial setup, you can download the Ubuntu GUI using: sudo apt install ubuntu-desktop. 
@@ -49,19 +49,19 @@ In the Linux terminal follow the following commands
    `cd /etc/openvpn`
 
 5. `## filedump.ceph.com is temporarily unavailable; contact akraitma@redhat.com or dmick@redhat.com regarding this file - sepia-vpn-client.tar.gz`
-   `sudo wget https://filedump.ceph.com/sepia-vpn-client.tar.gz`
-    `sudo tar zxvf sepia-vpn-client.tar.gz`
+   * `sudo wget https://filedump.ceph.com/sepia-vpn-client.tar.gz`
+   * `sudo tar zxvf sepia-vpn-client.tar.gz`
 
 * At this point you should get in contact with a ceph admin requesting they add your generated SSH key along with your Sepia login email
 
-** To find your SSH key enter this command in Ubuntu: `ssh-keygen -t rsa -C "name@email.com"`
+* *  To find your SSH key enter this command in Ubuntu: `ssh-keygen -t rsa -C "name@email.com"`
 
-** Press Enter three times to save the key in a default location specified or you can specify your own file location.
+* *  Press Enter three times to save the key in a default location specified or you can specify your own file location.
 
-** There is no need for a passphrase unless you want one to secure it. 
+* * There is no need for a passphrase unless you want one to secure it. 
 
-*** FORGETTING THIS PASSPHRASE MAY RESULT IN INABILITY TO SUCCESSFULLY CONNECT TO THE SSH AGENT 
+* * *  FORGETTING THIS PASSPHRASE MAY RESULT IN INABILITY TO SUCCESSFULLY CONNECT TO THE SSH AGENT 
 
-** Then CAT the file where your public key is saved. cat /home/USER/ .ssh/id_rsa.pub
+* * Then CAT the file where your public key is saved. cat /home/USER/ .ssh/id_rsa.pub
 
 
