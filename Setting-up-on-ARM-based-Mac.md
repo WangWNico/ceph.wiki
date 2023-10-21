@@ -64,4 +64,20 @@ In the Linux terminal follow the following commands
 
 * * Then CAT the file where your public key is saved. cat /home/USER/ .ssh/id_rsa.pub
 
+# Connecting to the SSH Machine and Creating a Cluster
+
+* In your Ubuntu terminal run: `ssh "email"@smithi009.front.sepia.ceph.com'
+* * Here you would replace email with your own email username i.e. (avilez@rpi.edu -> avilez@smithi...)
+* Once you successfully are able to join, you should see a message similar to the one below with the directory changing to the SSH Machine
+* <img width="727" alt="image" src="https://github.com/WangWNico/ceph/assets/79276898/a00c6769-d070-4c6e-8247-f622ed7918e6">
+* To create a cluster run the following command:
+* * `../src/vstart.sh --debug --new -x --localhost --bluestore `
+* To check the status of the cluster you can run:
+* * `./bin/ceph -s`
+* ![image](https://github.com/WangWNico/ceph/assets/79276898/0d11f6d3-01d3-4df1-908b-28006a2be7b7)
+
+# Troubleshooting Potential Common Errors
+
+* ERROR: `ssh "email"@smithi009.front.sepia.ceph.com' asks for a password:
+* <img width="649" alt="image" src="https://github.com/WangWNico/ceph/assets/79276898/44d2d7fc-282c-44ec-8296-5e3d7dcd5128">
 
