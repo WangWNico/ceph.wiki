@@ -143,3 +143,27 @@ Options Overview:
 > * The code follows a clear structure and leverages helper methods for readability and maintainability.
 > * CLI commands are decorated with annotations (@CLIReadCommand and @CLICommand) to specify their behavior in the Ceph CLI.
 > * Overall, this part of the class extends the functionality of the automatic balancing module, offering commands to manage pools, evaluate data distribution, create optimization plans, and interact with existing plans in various ways.
+
+> * Shutdown and Serve Methods:
+
+> * shutdown: Stops the module by setting the run flag to False and signaling the event.
+> * serve: The main loop of the module that runs as long as the run flag is True. It checks if the module is active and within the permitted time window. If conditions are met, it creates a new optimization plan, runs the optimizer, and executes the plan.
+> * Time Permit Method:
+
+> * time_permit: Checks if the current time and day fall within the configured time and weekday window specified in the module options. It ensures that the module is allowed to run based on the time and weekday settings.
+> * Plan Creation and Evaluation Methods:
+
+> * plan_create: Creates a new optimization plan based on the specified name, OSD map, and list of pools. The type of plan created depends on the configured mode.
+> * calc_eval: Calculates the evaluation metrics for the current state, considering pools and their distributions. It calculates actual and target distributions, averages, standard deviations, and scores.
+> * evaluate: Invokes calc_eval and returns a string representation of the evaluation results, which can be verbose or brief based on the verbose parameter.
+> * Optimization Method:
+
+> * optimize: Initiates the optimization process based on the specified plan. It checks for various conditions such as unknown PGs, degraded objects, inactive PGs, and misplaced objects. If conditions are met, it proceeds to optimize based on the specified mode (upmap or crush-compat).
+> * Upmap and Crush-Compat Optimization Methods:
+
+> * do_upmap: Executes the optimization for the upmap mode. The specific implementation is not provided here.
+> * do_crush_compat: Executes the optimization for the crush-compat mode, which involves compatibility with the CRUSH map. The specific implementation is not provided here.
+> * Logging and Error Handling:
+
+> * The methods log relevant information, warnings, and errors using the module's logger.
+> * The methods return error codes and details if certain conditions prevent optimization.
