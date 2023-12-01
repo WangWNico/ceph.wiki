@@ -1,4 +1,5 @@
-Meeting Notes - 2023-09-26
+# Meeting Notes - 2023-09-26
+
 Explain project details
 Help set up dev environments
 Agree on a timeline
@@ -14,6 +15,19 @@ Restart the mgr daemon: ./bin/init-ceph restart mgr (do if you want to test out 
 Run 'nproc" to see how many processers you have to compile your project, and then specify a slightly lower amount:
 ninja vstart -j(ncproc - a bit)
 Working on a shared branch (don't worry about this for now; Laura will guide you through it)
+
+
+# Meeting Notes - 2023-10-03
+Recording: https://drive.google.com/file/d/1BcrUELCXJc0V42xvs0VEhXPSKW4pZpAM/view
+
+Follow these steps for VPN access: https://wiki.sepia.ceph.com/doku.php?id=vpnaccess
+Relevant tracker ticket: https://tracker.ceph.com/issues/63084
+
+Student action items:
+Watch "Intro to Ceph" video: https://youtu.be/PmLPbrf-x9g?si=Zhrv9Nb6DR7rQKbd
+Read this page on Balancer design: https://docs.ceph.com/en/reef/dev/balancer-design/
+The goal is to get a better understanding of what Ceph is and how balancing works at a high level, which will help with your poster project.
+
 
 
 Student action items:
