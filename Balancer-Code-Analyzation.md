@@ -1,4 +1,4 @@
-**MappingState class:**
+# **MappingState class:**
 
 > * The constructor __init__ initializes various attributes of the MappingState object, such as osdmap, raw_pg_stats, raw_pool_stats, and others.
 > * It calculates the pg_stat attribute based on the provided raw_pg_stats.
@@ -8,18 +8,18 @@
 > * It creates dictionaries for pg_up and pg_up_by_poolid.
 > * The calc_misplaced_from method calculates the percentage of misplaced placement groups (PGs) between two MappingState objects.
 
-**Mode enum:**
+# **Mode enum class:**
 
 > * It defines an enumeration of cluster modes, including "none," "crush-compat," and "upmap." These modes might represent different strategies or configurations for managing the Ceph cluster.
 
-**Plan class:**
+# **Plan class:**
 
 > * This class represents a plan for managing the Ceph cluster.
 > * The constructor __init__ initializes various attributes, including the plan's name, mode, OSD map, pools, and other related data.
 > * It defines methods like dump and show, which can be used to obtain a JSON representation of the plan and a textual description of the plan, respectively.
 > * It seems that this code is a part of a larger Ceph cluster management system, and these classes provide abstractions for managing and planning changes to the cluster's configuration. Depending on how these classes are used in the broader codebase, they likely play a role in orchestrating and executing changes to the Ceph cluster's OSD (Object Storage Daemon) placement or other configurations.
 
-**MSPlan class:**
+# **MSPlan class:**
 
 > * The MsPlan class extends the functionality of the base Plan class by adding specific methods and attributes related to a MappingState member.
 > * The __init__ method serves as the constructor for the MsPlan class. It takes the following parameters:
@@ -30,25 +30,25 @@
 > The  constructor of the parent class creates a Plan instance (the superclass) using super() and passes arguments name, mode, ms.osdmap, and pools to the parent class's constructor. ms.osdmap seems to be a member or attribute of the MappingState object, representing some mapping of objects in a cluster.
 > It stores the initial state of the plan by setting self.initial to the ms parameter.
 
-> * final_state Method:
+> * ## final_state Method:
 > This method generates a final state.
 > It updates properties of an object called self.inc.
 > It returns a new instance of a MappingState object.show Method:
 
->* show Method:
+>* ## show Method:
 > This method generates a textual representation (a string) of the plan.
 > It initializes an empty list ls.
 > It appends comments and commands to the ls list based on various properties and data stored within the class.
 > Finally, it joins the elements of the ls list into a single string using line breaks as separators and returns this string.
 
-**Eval class:**
+# **Eval class:**
 
 > * The Eval Class evaluates the data distribution and statistics in the MappingState.
 > * The constructor __init__ takes in a MappingState instance and initializes dictionaries to map values.
 > * The show method takes in a bool that, depending on if its true or false, prints out a detailed or brief summary of the MappingState instance.
 > * The calc_stats method calculates statistics based on count, target, and total dictionaries containing values, storing the statistics in a result dictionary.
 
-**Module class:**
+# **Module class:**
 
 > * The class defines a set of module options (MODULE_OPTIONS) using the Option class. These options seem to control various aspects of automatic balancing and optimization within the Ceph cluster.
 Each option has a name, a type, a default value, a description, and, where applicable, additional constraints such as minimum and maximum values.
@@ -96,21 +96,21 @@ Options Overview:
 > * CLI Commands:
 
 > * The class defines three CLI commands: show_status, set_mode, on, and off, each annotated with decorators (@CLIReadCommand and @CLICommand) to specify their behavior in the Ceph CLI.
-> * show_status Method:
+> * ## show_status Method:
 
 > * Displays the status of the balancer, returning a tuple with an integer exit code, a JSON-formatted status string, and an empty string.
 > * The status includes information such as active plans, last optimization details, and the current mode.
-> * set_mode Method:
+> * ## set_mode Method:
 
 > * Sets the balancer mode based on the provided Mode enum.
 > * Performs additional checks and actions based on the selected mode.
 > * Returns a tuple with an integer exit code, an empty string, and a warning message if applicable.
-> * on Method:
+> * ## on Method:
 
 > * Enables automatic balancing if it's not already active.
 > * Sets the active attribute to True and signals the event.
 > * Returns a tuple with an integer exit code, an empty string, and an empty string.
-> * off Method:
+> * ## off Method:
 
 > * Disables automatic balancing if it's currently active.
 > * Sets the active attribute to False and signals the event.
@@ -144,19 +144,21 @@ Options Overview:
 > * CLI commands are decorated with annotations (@CLIReadCommand and @CLICommand) to specify their behavior in the Ceph CLI.
 > * Overall, this part of the class extends the functionality of the automatic balancing module, offering commands to manage pools, evaluate data distribution, create optimization plans, and interact with existing plans in various ways.
 
-> * Shutdown and Serve Methods:
+> * ## Shutdown and Serve Methods:
 
 > * shutdown: Stops the module by setting the run flag to False and signaling the event.
-> * serve: The main loop of the module that runs as long as the run flag is True. It checks if the module is active and within the permitted time window. If conditions are met, it creates a new optimization plan, runs the optimizer, and executes the plan.
-> * Time Permit Method:
+### **> * serve: The main loop of the module that runs as long as the run flag is True. It checks if the module is active and within the permitted time window. If conditions are met, it creates a new optimization plan, runs the optimizer, and executes the plan.
+ > THIS is the main code we will be tackling for our contributions to this project. Serve is responsible for where the actual optimization part takes place. Reference this line for deciding when to
+update pg_upmap_items.**
+> * ## Time Permit Method:
 
 > * time_permit: Checks if the current time and day fall within the configured time and weekday window specified in the module options. It ensures that the module is allowed to run based on the time and weekday settings.
-> * Plan Creation and Evaluation Methods:
+> * ## Plan Creation and Evaluation Methods:
 
 > * plan_create: Creates a new optimization plan based on the specified name, OSD map, and list of pools. The type of plan created depends on the configured mode.
 > * calc_eval: Calculates the evaluation metrics for the current state, considering pools and their distributions. It calculates actual and target distributions, averages, standard deviations, and scores.
 > * evaluate: Invokes calc_eval and returns a string representation of the evaluation results, which can be verbose or brief based on the verbose parameter.
-> * Optimization Method:
+> * ## Optimization Method:
 
 > * optimize: Initiates the optimization process based on the specified plan. It checks for various conditions such as unknown PGs, degraded objects, inactive PGs, and misplaced objects. If conditions are met, it proceeds to optimize based on the specified mode (upmap or crush-compat).
 > * Upmap and Crush-Compat Optimization Methods:
@@ -168,16 +170,16 @@ Options Overview:
 > * The methods log relevant information, warnings, and errors using the module's logger.
 > * The methods return error codes and details if certain conditions prevent optimization.
 
-> * do_upmap method:
+> * ## do_upmap method:
 
 > * This method is responsible for performing optimizations on the placement of PGs.
 > * It shuffles and filters pools, checks for pending PG merges, and calculates the adjustments needed for PGs based on certain criteria.
 > * The goal is to find a better distribution of PGs across OSDs.
-> * do_crush_compat method:
+> * ## do_crush_compat method:
 
 > * This method attempts to optimize the CRUSH map compatibility in the Ceph storage cluster.
 > * It iteratively adjusts the weights of OSDs to achieve a more balanced distribution based on specified metrics (e.g., number of PGs, bytes, or objects).
-> * get_compat_weight_set_weights method:
+> * ## get_compat_weight_set_weights method:
 
 > * Retrieves the weights of OSDs from the compatibility weight-set in the CRUSH map.
 > * execute method:
