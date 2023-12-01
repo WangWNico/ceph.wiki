@@ -50,29 +50,29 @@
 
 **Module class:**
 
-The class defines a set of module options (MODULE_OPTIONS) using the Option class. These options seem to control various aspects of automatic balancing and optimization within the Ceph cluster.
+> * The class defines a set of module options (MODULE_OPTIONS) using the Option class. These options seem to control various aspects of automatic balancing and optimization within the Ceph cluster.
 Each option has a name, a type, a default value, a description, and, where applicable, additional constraints such as minimum and maximum values.
 Options Overview:
 
-Some notable options include:
-active: A boolean indicating whether automatic balancing is active.
-begin_time and end_time: Time range for automatic balancing.
-crush_compat_max_iterations: Maximum number of iterations for optimization.
-crush_compat_metrics: Metrics used to calculate OSD (Object Storage Device) utilization.
-min_score: Minimum score for optimization.
-mode: Balancer mode, with possible values of 'none', 'crush-compat', or 'upmap'.
-sleep_interval: How frequently the system wakes up to attempt optimization.
-upmap_max_optimizations and upmap_max_deviation: Parameters related to upmap optimization.
-pool_ids: Pools to which automatic balancing is limited.
-Runtime Parameters:
+> * Some notable options include:
+> * active: A boolean indicating whether automatic balancing is active.
+> * begin_time and end_time: Time range for automatic balancing.
+> * crush_compat_max_iterations: Maximum number of iterations for optimization.
+> * crush_compat_metrics: Metrics used to calculate OSD (Object Storage Device) utilization.
+> * min_score: Minimum score for optimization.
+> * mode: Balancer mode, with possible values of 'none', 'crush-compat', or 'upmap'.
+> * sleep_interval: How frequently the system wakes up to attempt optimization.
+> * upmap_max_optimizations and upmap_max_deviation: Parameters related to upmap optimization.
+> * pool_ids: Pools to which automatic balancing is limited.
+> * Runtime Parameters:
 
-Many of these options are marked as runtime=True, indicating that they can be dynamically adjusted during runtime.
-Documentation:
+> * Many of these options are marked as runtime=True, indicating that they can be dynamically adjusted during runtime.
+> * Documentation:
 
-Descriptive strings such as desc and long_desc are provided for each option, offering clear explanations of their purposes and usage.
-Enum:
+> * Descriptive strings such as desc and long_desc are provided for each option, offering clear explanations of their purposes and usage.
+> * Enum:
 
-The mode option is an enumerated type, restricting its values to a predefined set ('none', 'crush-compat', 'upmap').
-Default Values:
+> * The mode option is an enumerated type, restricting its values to a predefined set ('none', 'crush-compat', 'upmap').
+> * Default Values:
 
-Default values are provided for each option, ensuring that the system will function even if the user does not explicitly configure these parameters.
+> * Default values are provided for each option, ensuring that the system will function even if the user does not explicitly configure these parameters.
