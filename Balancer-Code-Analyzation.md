@@ -147,9 +147,41 @@ Options Overview:
 > * ## Shutdown and Serve Methods:
 
 > * shutdown: Stops the module by setting the run flag to False and signaling the event.
-### **> * serve: The main loop of the module that runs as long as the run flag is True. It checks if the module is active and within the permitted time window. If conditions are met, it creates a new optimization plan, runs the optimizer, and executes the plan.
- > THIS is the main code we will be tackling for our contributions to this project. Serve is responsible for where the actual optimization part takes place. Reference this line for deciding when to
+### * serve: The main loop of the module that runs as long as the run flag is True. It checks if the module is active and within the permitted time window. If conditions are met, it creates a new optimization plan, runs the optimizer, and executes the plan.
+### > THIS is the main code we will be tackling for our contributions to this project. Serve is responsible for where the actual optimization part takes place. Reference this line for deciding when to
 update pg_upmap_items.**
+
+* 1. Initialization and Logging:
+
+* * Log an informational message indicating that the process is starting.
+* * Enter into a while loop that continues executing as long as the self.run attribute is True.
+
+* 2. Configuration Retrieval:
+
+* * Retrieve the values of active and sleep_interval from the configuration of the module.
+
+* 3. Debug Logging:
+
+* * Log debug information about the current state of the module (active or inactive) and the current time.
+
+* 4. Conditional Execution:
+
+* * Check if the module is marked as active (self.active) and if a function self.time_permit() returns True. If both conditions are met, execute the block of code inside.
+
+* 5. Optimization Logic:
+
+* * Generate a unique name based on the current time.
+* * Retrieve information about the OSD (Object Storage Daemon) map.
+* * Extract pool IDs from the configuration and filter them based on the valid pools.
+* * Create a plan for optimization.
+* * Execute the optimization plan and, if successful, perform further actions.
+
+* 6. Sleeping Interval:
+
+* * Log debug information about the sleeping interval.
+* * Wait for the specified sleep_interval before continuing the loop.
+
+
 > * ## Time Permit Method:
 
 > * time_permit: Checks if the current time and day fall within the configured time and weekday window specified in the module options. It ensures that the module is allowed to run based on the time and weekday settings.
