@@ -116,3 +116,30 @@ Options Overview:
 > * Sets the active attribute to False and signals the event.
 > * Returns a tuple with an integer exit code, an empty string, and an empty string.
 > * These CLI commands provide a programmatic interface for interacting with and controlling the behavior of the automatic balancing module in a Ceph  cluster. The show_status command allows users to inspect the current status, while set_mode, on, and off commands provide ways to configure and control the automatic balancing mode.
+
+> * Pool Management Commands:
+
+> * pool_ls: Lists automatic balancing pools. It retrieves the pool IDs from the module options, converts them to pool names, and prunes non-existing pools. The result is a JSON-formatted list of pool names.
+> * pool_add: Enables automatic balancing for specific pools. It validates pool names, adds valid pools to the existing ones, and updates the module options.
+> * pool_rm: Disables automatic balancing for specific pools. It validates pool names, removes specified pools from the existing ones, and updates the module options.
+> * State and Evaluation Commands:
+
+> * _state_from_option: A helper method that determines the state (MappingState) based on the provided option (plan, pool, or current cluster state).
+> * plan_eval_verbose: Evaluates data distribution for the current cluster, specific pool, or specific plan in a verbose manner.
+> * plan_eval_brief: Evaluates data distribution for the current cluster, specific pool, or specific plan in a brief manner.
+> * Optimization Planning Commands:
+
+> * plan_optimize: Runs the optimizer to create a new plan. It performs checks, creates a new plan, runs the optimization, and updates the results accordingly.
+> * plan_show: Shows details of an optimization plan.
+> * plan_rm: Discards an optimization plan.
+> * plan_reset: Discards all optimization plans.
+> * plan_dump: Shows the details of an optimization plan in a raw format.
+> * plan_ls: Lists all optimization plans.
+> * plan_execute: Executes an optimization plan, performing checks and updating the results accordingly.
+> * Summary and Comments:
+
+> * The commands provide a comprehensive set of operations for managing automatic balancing, including configuring pools, evaluating data distribution, creating, showing, and executing optimization plans.
+> * The methods encapsulate logic related to validation, option management, and plan execution.
+> * The code follows a clear structure and leverages helper methods for readability and maintainability.
+> * CLI commands are decorated with annotations (@CLIReadCommand and @CLICommand) to specify their behavior in the Ceph CLI.
+> * Overall, this part of the class extends the functionality of the automatic balancing module, offering commands to manage pools, evaluate data distribution, create optimization plans, and interact with existing plans in various ways.
