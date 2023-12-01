@@ -38,3 +38,25 @@ Get familiar with the balancer code (linked above)
 
 Laura action items:
 Set up students with sepia lab computers to help with compile time
+
+# Meeting Notes - 2023-10-10
+Recording: https://drive.google.com/file/d/1PGp841k0BW61DVbeXDhQ6h5lfmFgaVSb/view?usp=sharing
+
+https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account
+
+When collaborating in git:
+git checkout <your local branch>
+Always pull changes from the remote repo first!
+git pull <remote repo> <remote branch> --rebase
+If conflicts, make sure to resolve:
+Open the file (i.e. with vim)
+Search for "HEAD"
+Change the line so no conflicts; remove "HEAD" and surrounding lines
+Save and exit file
+Add file (git add <file name>)
+git rebase --continue
+Finally, push your changes: `git push <remote repo> <remote branch>`
+If no conflicts,
+Make commit as usual
+git push <remote repo> <remote branch>
+
