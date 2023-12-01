@@ -103,7 +103,47 @@ Create an unbalanced cluster scenario:
 `OSD=4 ../src/vstart.sh --debug --new -x --localhost --bluestore`
 
 Items from osdmap (epoch 61)
-`pg_upmap_items 2.5 [0,2]
+*  pg_upmap_items 2.5 [0,2]
+*  pg_upmap_items 3.b [0,2]
+*  pg_upmap_items 3.10 [0,2]
+*  pg_upmap_items 3.12 [0,2]
+*  pg_upmap_items 3.17 [0,2]
+*  pg_upmap_items 3.18 [0,2]
+*  pg_upmap_items 3.23 [0,1]
+*  pg_upmap_items 3.2e [0,1]
+*  pg_upmap_items 3.30 [3,1]
+*  pg_upmap_items 3.39 [0,2]
+*  pg_upmap_items 3.44 [0,1]
+*  pg_upmap_items 3.52 [0,2]
+*  pg_upmap_items 3.70 [0,2]
+*  pg_upmap_items 3.79 [3,2]
+
+BEFORE unbalancing the cluster: `'cephfs.a.meta': {'pgs': {3: 12, 1: 13, 0: 12, 2: 11}`
+AFTER unbalancing the cluster:  `'cephfs.a.meta': {'pgs': {3: 11, 1: 16, 0: 12, 2: 9}`
+
+From osdmap epoch 67:
+* `pg_upmap_items 2.1 [2,1]`
+* `pg_upmap_items 2.5 [0,2]`
+* `pg_upmap_items 2.7 [3,1]`
+* `pg_upmap_items 2.e [2,1]`
+* `pg_upmap_items 3.b [0,2]`
+* `pg_upmap_items 3.10 [0,2]`
+* `pg_upmap_items 3.12 [0,2]`
+* `pg_upmap_items 3.17 [0,2]`
+* `pg_upmap_items 3.18 [0,2]`
+* `pg_upmap_items 3.23 [0,1]`
+* `pg_upmap_items 3.2e [0,1]`
+* `pg_upmap_items 3.30 [3,1]`
+* `pg_upmap_items 3.39 [0,2]`
+* `pg_upmap_items 3.44 [0,1]`
+* `pg_upmap_items 3.52 [0,2]`
+* `pg_upmap_items 3.70 [0,2]`
+* `pg_upmap_items 3.79 [3,2]`
+
+AFTER rebalancing the cluster:` 'cephfs.a.meta': {'pgs': {3: 12, 1: 13, 0: 12, 2: 11}`
+
+From osdmap epoch 69:
+pg_upmap_items 2.5 [0,2]
 pg_upmap_items 3.b [0,2]
 pg_upmap_items 3.10 [0,2]
 pg_upmap_items 3.12 [0,2]
@@ -116,47 +156,7 @@ pg_upmap_items 3.39 [0,2]
 pg_upmap_items 3.44 [0,1]
 pg_upmap_items 3.52 [0,2]
 pg_upmap_items 3.70 [0,2]
-pg_upmap_items 3.79 [3,2]`
-
-BEFORE unbalancing the cluster: `'cephfs.a.meta': {'pgs': {3: 12, 1: 13, 0: 12, 2: 11}`
-AFTER unbalancing the cluster:  `'cephfs.a.meta': {'pgs': {3: 11, 1: 16, 0: 12, 2: 9}`
-
-From osdmap epoch 67:
-`pg_upmap_items 2.1 [2,1]`
-`pg_upmap_items 2.5 [0,2]`
-`pg_upmap_items 2.7 [3,1]`
-`pg_upmap_items 2.e [2,1]`
-`pg_upmap_items 3.b [0,2]`
-`pg_upmap_items 3.10 [0,2]`
-`pg_upmap_items 3.12 [0,2]`
-`pg_upmap_items 3.17 [0,2]`
-`pg_upmap_items 3.18 [0,2]`
-`pg_upmap_items 3.23 [0,1]`
-`pg_upmap_items 3.2e [0,1]`
-`pg_upmap_items 3.30 [3,1]`
-`pg_upmap_items 3.39 [0,2]`
-`pg_upmap_items 3.44 [0,1]`
-`pg_upmap_items 3.52 [0,2]`
-`pg_upmap_items 3.70 [0,2]`
-`pg_upmap_items 3.79 [3,2]`
-
-AFTER rebalancing the cluster:` 'cephfs.a.meta': {'pgs': {3: 12, 1: 13, 0: 12, 2: 11}`
-
-From osdmap epoch 69:
-`pg_upmap_items 2.5 [0,2]`
-`pg_upmap_items 3.b [0,2]`
-`pg_upmap_items 3.10 [0,2]`
-`pg_upmap_items 3.12 [0,2]`
-`pg_upmap_items 3.17 [0,2]`
-`pg_upmap_items 3.18 [0,2]`
-`pg_upmap_items 3.23 [0,1]`
-`pg_upmap_items 3.2e [0,1]`
-`pg_upmap_items 3.30 [3,1]`
-`pg_upmap_items 3.39 [0,2]`
-`pg_upmap_items 3.44 [0,1]`
-`pg_upmap_items 3.52 [0,2]`
-`pg_upmap_items 3.70 [0,2]`
-`pg_upmap_items 3.79 [3,2]`
+pg_upmap_items 3.79 [3,2]
 
 https://www.diffchecker.com/
 
@@ -192,80 +192,80 @@ Recording: https://drive.google.com/file/d/1Cn731yvBs2tJ5rtIPXPf-0D8aFZ2G2Uf/vie
 
 Before
 
-`"pg_upmap_items": [`
-        `{`
-            `"pgid": "3.10",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 2`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.12",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 2`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.14",`
-            `"mappings": [`
-                `{`
-                    `"from": 3,`
-                    `"to": 1`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.20",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 1`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.53",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 2`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.5f",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 1`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.7d",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 2`
-                `}`
-            `]`
-        `},`
-        `{`
-            `"pgid": "3.7f",`
-            `"mappings": [`
-                `{`
-                    `"from": 0,`
-                    `"to": 2`
-                `}`
-            `]`
-        `}`
-    `],`
+`"pg_upmap_items": [
+        {
+            "pgid": "3.10",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 2
+                }
+            ]
+        },
+        {
+            "pgid": "3.12",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 2
+                }
+            ]
+        },
+        {
+            "pgid": "3.14",
+            "mappings": [
+                {
+                    "from": 3,
+                    "to": 1
+                }
+            ]
+        },
+        {
+            "pgid": "3.20",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 1
+                }
+            ]
+        },
+        {
+            "pgid": "3.53",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 2
+                }
+            ]
+        },
+        {
+            "pgid": "3.5f",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 1
+                }
+            ]
+        },
+        {
+            "pgid": "3.7d",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 2
+                }
+            ]
+        },
+        {
+            "pgid": "3.7f",
+            "mappings": [
+                {
+                    "from": 0,
+                    "to": 2
+                }
+            ]
+        }
+    ],`
 
 After
 
