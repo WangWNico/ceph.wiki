@@ -167,3 +167,24 @@ Options Overview:
 
 > * The methods log relevant information, warnings, and errors using the module's logger.
 > * The methods return error codes and details if certain conditions prevent optimization.
+
+> * do_upmap method:
+
+> * This method is responsible for performing optimizations on the placement of PGs.
+> * It shuffles and filters pools, checks for pending PG merges, and calculates the adjustments needed for PGs based on certain criteria.
+> * The goal is to find a better distribution of PGs across OSDs.
+> * do_crush_compat method:
+
+> * This method attempts to optimize the CRUSH map compatibility in the Ceph storage cluster.
+> * It iteratively adjusts the weights of OSDs to achieve a more balanced distribution based on specified metrics (e.g., number of PGs, bytes, or objects).
+> * get_compat_weight_set_weights method:
+
+> * Retrieves the weights of OSDs from the compatibility weight-set in the CRUSH map.
+> * execute method:
+
+> * Executes the planned changes in the Ceph storage cluster.
+> * This includes adjusting compatibility weight-sets, OSD weights, and performing PG upmap operations.
+> * gather_telemetry method:
+
+> * Gathers telemetry data related to the current state of the storage manager, such as whether it's active and the operating mode.
+> * It's important to note that the code includes logging statements (self.log.info, self.log.debug, self.log.error) for tracking the progress and debugging information.
