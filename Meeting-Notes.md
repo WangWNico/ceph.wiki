@@ -600,3 +600,25 @@ After:
 # Meeting Notes - 2023-11-21
 Recording: https://drive.google.com/file/d/1exa416wyn581DyaKQky1PMzN9lsjv4xF/view?usp=sharing
 
+# Meeting Notes - 2023-11-28
+    `@CLIReadCommand('balancer status')
+    def show_status(self) -> Tuple[int, str, str]:
+        """
+        Show balancer status
+        """
+        self.log.debug("osdmap_rcos {}".format(self.get_osdmap().dump().get('epoch', '')))
+        s = {
+            'plans': list(self.plans.keys()),
+            'active': self.active,
+            'last_optimize_started': self.last_optimize_started,
+            'last_optimize_duration': self.last_optimize_duration,
+            'optimize_result': self.optimize_result,
+            'no_optimization_needed': self.no_optimization_needed,
+            'mode': self.get_module_option('mode'),
+        }
+        return (0, json.dumps(s, indent=4, sort_keys=True), '')`
+
+This is the line where the actual optimization part takes place. Reference this line for deciding when to
+update pg_upmap_items.
+https://github.com/ceph/ceph/blob/785c1083fa93f41d0dcbb7f16a651615bbb44771/src/pybind/mgr/balancer/module.py#L694
+
