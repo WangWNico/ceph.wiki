@@ -45,7 +45,7 @@ Recording: https://drive.google.com/file/d/1PGp841k0BW61DVbeXDhQ6h5lfmFgaVSb/vie
 https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account
 
 When collaborating in git:
-git checkout <your local branch>
+`git checkout <your local branch>`
 Always pull changes from the remote repo first!
 `git pull <remote repo> <remote branch> --rebase`
 If conflicts, make sure to resolve:
@@ -103,20 +103,20 @@ Create an unbalanced cluster scenario:
 `OSD=4 ../src/vstart.sh --debug --new -x --localhost --bluestore`
 
 Items from osdmap (epoch 61)
-`pg_upmap_items 2.5 [0,2]`
-`pg_upmap_items 3.b [0,2]`
-`pg_upmap_items 3.10 [0,2]`
-`pg_upmap_items 3.12 [0,2]`
-`pg_upmap_items 3.17 [0,2]`
-`pg_upmap_items 3.18 [0,2]`
-`pg_upmap_items 3.23 [0,1]`
-`pg_upmap_items 3.2e [0,1]`
-`pg_upmap_items 3.30 [3,1]`
-`pg_upmap_items 3.39 [0,2]`
-`pg_upmap_items 3.44 [0,1]`
-`pg_upmap_items 3.52 [0,2]`
-`pg_upmap_items 3.70 [0,2]`
-`pg_upmap_items 3.79 [3,2]`
+`pg_upmap_items 2.5 [0,2]
+pg_upmap_items 3.b [0,2]
+pg_upmap_items 3.10 [0,2]
+pg_upmap_items 3.12 [0,2]
+pg_upmap_items 3.17 [0,2]
+pg_upmap_items 3.18 [0,2]
+pg_upmap_items 3.23 [0,1]
+pg_upmap_items 3.2e [0,1]
+pg_upmap_items 3.30 [3,1]
+pg_upmap_items 3.39 [0,2]
+pg_upmap_items 3.44 [0,1]
+pg_upmap_items 3.52 [0,2]
+pg_upmap_items 3.70 [0,2]
+pg_upmap_items 3.79 [3,2]`
 
 BEFORE unbalancing the cluster: `'cephfs.a.meta': {'pgs': {3: 12, 1: 13, 0: 12, 2: 11}`
 AFTER unbalancing the cluster:  `'cephfs.a.meta': {'pgs': {3: 11, 1: 16, 0: 12, 2: 9}`
@@ -596,3 +596,7 @@ After:
             `]`
         `}`
     `],`
+
+# Meeting Notes - 2023-11-21
+Recording: https://drive.google.com/file/d/1exa416wyn581DyaKQky1PMzN9lsjv4xF/view?usp=sharing
+
