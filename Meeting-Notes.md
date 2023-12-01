@@ -99,7 +99,7 @@ Establish milestones for poster project
 
 Create an unbalanced cluster scenario:
 
-# Start a cluster with 4 OSDs
+#Start a cluster with 4 OSDs
 OSD=4 ../src/vstart.sh --debug --new -x --localhost --bluestore
 
 Items from osdmap (epoch 61)
@@ -160,4 +160,24 @@ pg_upmap_items 3.79 [3,2]
 
 https://www.diffchecker.com/
 
+
+# Meeting Notes - 2023-10-24
+Recording: https://drive.google.com/file/d/1okMd3D-nF2O5DLpwZwo-YY0h7mEGBBW6/view?usp=sharing
+
+
+Meeting Notes - 2023-10-31
+Recording: https://drive.google.com/file/d/1pWn_Zq74zaiqfXj2-aT2D4hPqlCFY1-d/view?usp=sharing
+
+$ git diff
+diff --git a/src/pybind/mgr/balancer/module.py b/src/pybind/mgr/balancer/module.py
+index 1c40425115c..1c7294ae228 100644
+--- a/src/pybind/mgr/balancer/module.py
++++ b/src/pybind/mgr/balancer/module.py
+@@ -345,6 +345,7 @@ class Module(MgrModule):
+             'optimize_result': self.optimize_result,
+             'no_optimization_needed': self.no_optimization_needed,
+             'mode': self.get_module_option('mode'),
++            'osdmap': self.get_osdmap().dump(),
+         }
+         return (0, json.dumps(s, indent=4, sort_keys=True), '')
 
