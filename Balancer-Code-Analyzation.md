@@ -76,3 +76,43 @@ Options Overview:
 > * Default Values:
 
 > * Default values are provided for each option, ensuring that the system will function even if the user does not explicitly configure these parameters.
+
+> * Attributes:
+
+> * active: A boolean attribute indicating whether automatic balancing is currently active. The value is set to False.
+> * run: A boolean attribute set to True.
+> * plans: A dictionary attribute, initialized as an empty dictionary, presumably to store optimization plans.
+> * mode: An empty string attribute.
+> * optimizing: A boolean attribute set to False.
+> * last_optimize_started: An empty string attribute.
+> * last_optimize_duration: An empty string attribute.
+> * optimize_result: An empty string attribute.
+> * no_optimization_needed: A boolean attribute set to False.
+> * success_string: A string attribute containing the message 'Optimization plan created successfully'.
+> * in_progress_string: A string attribute containing the message 'in progress'.
+> * Constructor (__init__ method):
+
+> * The constructor initializes the class, calling the superclass constructor and setting the event attribute to an instance of the Event class.
+> * CLI Commands:
+
+> * The class defines three CLI commands: show_status, set_mode, on, and off, each annotated with decorators (@CLIReadCommand and @CLICommand) to specify their behavior in the Ceph CLI.
+> * show_status Method:
+
+> * Displays the status of the balancer, returning a tuple with an integer exit code, a JSON-formatted status string, and an empty string.
+> * The status includes information such as active plans, last optimization details, and the current mode.
+> * set_mode Method:
+
+> * Sets the balancer mode based on the provided Mode enum.
+> * Performs additional checks and actions based on the selected mode.
+> * Returns a tuple with an integer exit code, an empty string, and a warning message if applicable.
+> * on Method:
+
+> * Enables automatic balancing if it's not already active.
+> * Sets the active attribute to True and signals the event.
+> * Returns a tuple with an integer exit code, an empty string, and an empty string.
+> * off Method:
+
+> * Disables automatic balancing if it's currently active.
+> * Sets the active attribute to False and signals the event.
+> * Returns a tuple with an integer exit code, an empty string, and an empty string.
+> * These CLI commands provide a programmatic interface for interacting with and controlling the behavior of the automatic balancing module in a Ceph  cluster. The show_status command allows users to inspect the current status, while set_mode, on, and off commands provide ways to configure and control the automatic balancing mode.
