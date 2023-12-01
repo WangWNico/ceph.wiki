@@ -168,16 +168,22 @@ Recording: https://drive.google.com/file/d/1okMd3D-nF2O5DLpwZwo-YY0h7mEGBBW6/vie
 Meeting Notes - 2023-10-31
 Recording: https://drive.google.com/file/d/1pWn_Zq74zaiqfXj2-aT2D4hPqlCFY1-d/view?usp=sharing
 
-$ git diff
-diff --git a/src/pybind/mgr/balancer/module.py b/src/pybind/mgr/balancer/module.py
-index 1c40425115c..1c7294ae228 100644
---- a/src/pybind/mgr/balancer/module.py
-+++ b/src/pybind/mgr/balancer/module.py
-@@ -345,6 +345,7 @@ class Module(MgrModule):
-             'optimize_result': self.optimize_result,
-             'no_optimization_needed': self.no_optimization_needed,
-             'mode': self.get_module_option('mode'),
-+            'osdmap': self.get_osdmap().dump(),
-         }
-         return (0, json.dumps(s, indent=4, sort_keys=True), '')
+`$ git diff`
+`diff --git a/src/pybind/mgr/balancer/module.py b/src/pybind/mgr/balancer/module.py`
+`index 1c40425115c..1c7294ae228 100644`
+`--- a/src/pybind/mgr/balancer/module.py`
+`+++ b/src/pybind/mgr/balancer/module.py`
+`@@ -345,6 +345,7 @@ class Module(MgrModule):`
+             `'optimize_result': self.optimize_result,`
+             `'no_optimization_needed': self.no_optimization_needed,`
+             `'mode': self.get_module_option('mode'),`
+`+            'osdmap': self.get_osdmap().dump(),`
+         `}`
+         `return (0, json.dumps(s, indent=4, sort_keys=True), '')`
+
+# Meeting Notes - 2023-11-07
+Recording: https://drive.google.com/file/d/1Tm869Xwt29ivHvEjkTuSFSRU4P3rlDsC/view?usp=sharing
+
+Watch the ceph status:
+    watch ./bin/ceph -s
 
